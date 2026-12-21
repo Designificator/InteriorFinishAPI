@@ -1,0 +1,6 @@
+@InteriorFinishAPI_HostAddress = http://localhost:5048
+
+GET {{InteriorFinishAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
