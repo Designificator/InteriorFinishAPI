@@ -128,8 +128,12 @@ namespace InteriorFinishAPI.Controllers
                 for (int index = 1; index < openings_sheet.Rows.Count; index++)
                 {
                     var row = openings_sheet.Rows[index];
-                    var opening = new Opening(Room.Find(Convert.ToInt16(row[0])), (Convert.ToDecimal(row[1])), (Convert.ToDecimal(row[2])));
-                    Room.Add(opening);
+                    var base_wall = Room.Find(Convert.ToInt16(row[0]));
+                    if (base_wall != null)
+                    {
+                        var opening = new Opening(base_wall, (Convert.ToDecimal(row[1])), (Convert.ToDecimal(row[2])));
+                        Room.Add(opening);
+                    }
                 }
             }
 
