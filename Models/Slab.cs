@@ -10,6 +10,7 @@
             this.FirstLayer.setQuan(Area);
             this.FinishLayer.setQuan(Area);
             this.Name = Name;
+            Console.WriteLine("New Slab");
         }
         public decimal Area { get; private set; }
         public async Task<List<Process>> mapProcess(IJobsRepository jobsRepos)

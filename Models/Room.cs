@@ -95,7 +95,7 @@ namespace InteriorFinishAPI.Models
                     if (procs.Contains(mat)) mat._area += slab.Area;
                 }
             }
-            var bounding = new ExternalBound();
+           // var bounding = new ExternalBound();
             foreach (var mat in wall_mats)
             {
                 var _resources = mat.GetResources();

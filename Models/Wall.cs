@@ -17,6 +17,7 @@ namespace InteriorFinishAPI.Models
             SurfaceArea = (Height_Min + Height_Max) / 2 * Length;
             this.FirstLayer.setQuan(SurfaceArea);
             this.FinishLayer.setQuan(SurfaceArea);
+            Console.WriteLine("New Wall");
         }
         public void SubstructOpening(decimal OpArea)
         {
