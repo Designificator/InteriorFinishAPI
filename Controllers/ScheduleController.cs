@@ -69,6 +69,7 @@ namespace InteriorFinishAPI.Controllers
             if (input == null) return BadRequest();
             Room.Clear();
             var stream = input.OpenReadStream();
+            Console.WriteLine("Stream Opened");
             using (var reader = ExcelReaderFactory.CreateReader(stream))
             {
                 var result = reader.AsDataSet(new ExcelDataSetConfiguration()
@@ -99,6 +100,7 @@ namespace InteriorFinishAPI.Controllers
                 Dictionary<string, Material> all_materials = new Dictionary<string, Material>();
                 for (int index = 1; index < finLayers_sheet.Rows.Count; index++)
                 {
+                    Console.WriteLine($"Row {index}");
                     var row = finLayers_sheet.Rows[index];
                     string elmnt_name = row[1].ToString();
                     var mat1 = new Material(row[2].ToString());
