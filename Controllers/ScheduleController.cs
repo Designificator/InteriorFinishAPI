@@ -63,6 +63,7 @@ namespace InteriorFinishAPI.Controllers
             return File(fileBytes, mimeType, fileName);
         }
         [HttpPost]
+        [Route("upload")]
         [Consumes(MediaTypeNames.Multipart.FormData)]
         public IActionResult ImportData(IFormFile input)
         {
@@ -142,6 +143,47 @@ namespace InteriorFinishAPI.Controllers
 
             return Created();
         }
+        [HttpPost]
+        public IActionResult Calculate([FromBody] List<ElementRequest> elements)
+        {
+            Room.Clear();
+
+            foreach (var el in elements)
+            {
+                var firstMat = new Material(el.FirstLayer);
+                var finishMat = new Material(el.FinishLayer);
+
+                if (el.ElementType == "Wall")
+                {
+                    var wall = new Wall(0, firstMat, finishMat, el.Length, el.HeightMin, el.HeightMax);
+                    Room.Add(wall);
+                }
+                else if (el.ElementType == "Slab-Floor")
+                {
+                    var slab = new Slab("Пол", firstMat, finishMat, el.Area);
+                    Room.Add(slab);
+                }
+                else if (el.ElementType == "Slab-Ceiling")
+                {
+                    var slab = new Slab("Потолок", firstMat, finishMat, el.Area);
+                    Room.Add(slab);
+                }
+            }
+
+            return Created();
+        }
+
         
+
+    }
+    public class ElementRequest
+    {
+        public string ElementType { get; set; }
+        public decimal Length { get; set; }
+        public decimal HeightMin { get; set; }
+        public decimal HeightMax { get; set; }
+        public decimal Area { get; set; }
+        public string FirstLayer { get; set; }
+        public string FinishLayer { get; set; }
     }
 }
