@@ -29,7 +29,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="Pages\Index.cshtml" />
+    <Content Include="Pages\Index.cshtml" />
+	<Content Include="wwwroot\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
