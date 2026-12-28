@@ -30,10 +30,10 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
+app.UseRouting();
+app.MapRazorPages();
 app.MapControllers();
 
 app.UseStaticFiles();
-app.UseRouting();
-app.MapRazorPages();
 
 app.Run();
