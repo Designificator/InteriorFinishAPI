@@ -3,8 +3,8 @@ using InteriorFinishAPI.Models;
 //using DotNetEnv;
 var builder = WebApplication.CreateBuilder(args);
 System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
-
-//DotNetEnv.Env.Load(); // загружает .env
+builder.WebHost.UseUrls("http://0.0.0.0:8080");
+//DotNetEnv.Env.Load(); // Г§Г ГЈГ°ГіГ¦Г ГҐГІ .env
 
 builder.Services.AddControllers();
 
